@@ -146,7 +146,7 @@ footer b{color:var(--ink2);font-weight:650}
 <a href="plugin-entry-launcher.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>入口启动器</span></a>
 <div class="grp">Third party</div>
 <a href="third-party-download.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2v12M2 8h12"/></svg><span>第三方插件下载</span></a>
-</nav><div class="side-ft"><span class="ver">DOCS · 2026-12 · 发布整理版</span></div></aside>
+</nav><div class="side-ft"><span class="ver">DOCS · 2026-12 · 发布整理版</span><a href="https://github.com/zi-xing-minm/dsh-plugin-docs" style="font:600 9.5px/1.6 var(--mono);color:var(--ink2);letter-spacing:.3px">REPO · GITHUB ↗</a></div></aside>
 <div class="topbar">DSH DOCS <span class="sep">/</span> <b>总览</b><span class="right">LOCAL DOCS · OFFLINE</span></div>
 <div class="wrap">
 
@@ -160,9 +160,17 @@ footer b{color:var(--ink2);font-weight:650}
     <span class="chip">第三方 <b>2 个 · 仅下载指引</b></span>
     <span class="chip">许可 <b>MIT · 见 NOTICE</b></span>
   </div>
+  <p style="margin-top:16px;font:500 12px/1.7 var(--mono);color:var(--ink3)">REPO · <a href="https://github.com/zi-xing-minm/dsh-plugin-docs" style="color:var(--blue)">github.com/zi-xing-minm/dsh-plugin-docs</a></p>
 </header>
 <section>
   <div class="sec-h"><span class="n">01</span><h2>自写插件</h2><span class="hint">作者 @zixing-ming · 源码与说明均为原创</span></div>
+  <p class="lead"><b>先说清楚：</b>DSH 原生已经有上下文压缩和目标追踪，这两个插件不是重造框架，也不是所有人都需要装。它们来自我们接第三方免费模型线路时的实际故障——模型切换、上下文容量判定、压缩触发时机经常对不上，换模型报错、长会话压不动、偶发 400，任务做到一半就断。我们只是把当时验证有效的处理办法固化下来，做成能在故障点上直接用的插件。<b>其他人环境是否一样，我们不确定；没遇到同类报错，不需要装。</b></p>
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card"><span class="ic">NATIVE</span><h3>原生有什么</h3><p>上下文压缩与目标追踪框架自带，默认策略面向常规模型、常规会话。</p></div>
+    <div class="card warn"><span class="ic">GAP</span><h3>我们卡在哪</h3><p>免费模型线路 + 频繁切换：容量声明缺失、降级判定错、摘要请求过重，直接报错中断。</p></div>
+    <div class="card ok"><span class="ic">SCOPE</span><h3>插件是什么</h3><p>定点修复，不替代框架。症状对得上才有意义，对不上就别装。</p></div>
+  </div>
+  
   <div class="grid g3">
     <a class="idxcard" href="plugin-compaction.html"><span class="tag">OWNED 01</span><span class="arw">↗</span>
       <h3>上下文压缩</h3><p>通过 ID 触发上下文压缩：换模型报错、长会话压不动、偶发 400 的定位、修复与自检。</p></a>
