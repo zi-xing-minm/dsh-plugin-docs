@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>上下文压缩 · @zixing-ming</title><style>
+:root{
+  --bg:#fafaf8; --paper:#fff; --paper2:#f6f6f3; --paper3:#f0f0ea;
+  --ink:#111113; --ink2:#52525b; --ink3:#8b8b93;
+  --line:#e6e6e1; --line2:#eeede8;
+  --black:#111113; --blue:#2f6fdb; --green:#0f9d6e; --amber:#a86b00; --red:#cf4a4a;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{color:var(--ink);font-family:var(--sans);line-height:1.7;background-color:var(--bg);
+  background-image:linear-gradient(rgba(17,17,19,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,19,.018) 1px,transparent 1px);
+  background-size:26px 26px;-webkit-font-smoothing:antialiased;min-height:100vh;padding-left:196px}
+a{color:inherit;text-decoration:none}
+.side{position:fixed;inset:0 auto 0 0;width:196px;background:var(--paper);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;padding:22px 14px 16px;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 18px;border-bottom:1px solid var(--line2);margin-bottom:12px}
+.brand .logo{width:34px;height:34px;flex:0 0 auto;border:1.5px solid var(--ink);border-radius:9px;display:grid;place-items:center}
+.brand b{display:block;font-size:12.5px;font-weight:740;letter-spacing:-.2px}
+.brand small{display:block;font:500 9.5px/1.5 var(--mono);color:var(--ink3);letter-spacing:.3px}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
+.nav .grp{font:600 9.5px/1 var(--mono);color:var(--ink3);letter-spacing:1.2px;padding:14px 10px 6px;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;font-size:12.6px;color:var(--ink2);transition:.16s}
+.nav a:hover{background:var(--paper2);color:var(--ink)}
+.nav a.on{background:var(--black);color:#fff;font-weight:650}
+.nav a .ic{width:15px;height:15px;flex:0 0 auto;opacity:.7}
+.nav a.on .ic{opacity:1}
+.side-ft{border-top:1px solid var(--line2);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.side-ft .ver{font:500 9.5px/1.6 var(--mono);color:var(--ink3)}
+.topbar{height:50px;border-bottom:1px solid var(--line);background:rgba(250,250,248,.92);backdrop-filter:blur(8px);
+  display:flex;align-items:center;padding:0 44px;font:500 11px/1 var(--mono);color:var(--ink3);letter-spacing:.3px;
+  position:sticky;top:0;z-index:20}
+.topbar b{color:var(--ink);font-weight:650}
+.topbar .sep{margin:0 9px;color:#c6c6bf}
+.topbar .right{margin-left:auto;font-size:10px}
+.wrap{max-width:1000px;margin:0 auto;padding:42px 44px 90px}
+header{padding:4px 0 26px;position:relative}
+.hero{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.hero-txt{flex:1 1 420px;min-width:0}
+.badge{display:inline-flex;align-items:center;gap:8px;font:600 10.5px/1 var(--mono);letter-spacing:.9px;
+  color:var(--blue);background:var(--paper);border:1px solid var(--line);padding:8px 12px;border-radius:100px;margin-bottom:18px}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.badge.mine{color:var(--ink);border-color:var(--ink)}
+.badge.theirs{color:var(--amber);border-color:#e3c98d;background:#fffaf0}
+h1{font-size:clamp(27px,4.4vw,42px);line-height:1.18;letter-spacing:-.9px;font-weight:760;color:var(--ink);margin-bottom:12px}
+.sub{font-size:15px;color:var(--ink2);max-width:790px;line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:500 11.8px/1 var(--sans);color:var(--ink2);background:var(--paper);border:1px solid var(--line);padding:8px 12px;border-radius:7px}
+.chip b{color:var(--ink);font-weight:680}
+.author{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--mono);padding:8px 13px;border-radius:7px}
+.author.mine{background:var(--ink);color:#fff}
+.author.theirs{background:#fff6e5;color:#8a5a00;border:1px solid #e8cf9a}
+section{margin-top:38px}
+section+section{border-top:1px solid var(--line);padding-top:30px}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec-h .n{font:700 11px/1 var(--mono);color:#fff;background:var(--black);width:24px;height:24px;border-radius:7px;display:grid;place-items:center}
+.sec-h h2{font-size:17px;font-weight:720;letter-spacing:-.2px}
+.sec-h .hint{font-size:11px;color:var(--ink3);margin-left:auto;font-family:var(--mono)}
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 19px;transition:.18s;position:relative;overflow:hidden}
+.card:hover{border-color:#cdcdc5;box-shadow:0 6px 22px rgba(17,17,19,.05)}
+.card .ic{font:600 10.5px/1 var(--mono);color:var(--blue);letter-spacing:.6px;margin-bottom:10px;display:block}
+.card h3{font-size:14px;font-weight:690;margin-bottom:6px;color:var(--ink)}
+.card p{font-size:12.8px;color:var(--ink2);line-height:1.72}
+.card.rule{border-left:3px solid var(--red)}.card.rule .ic{color:var(--red)}
+.card.ok{border-left:3px solid var(--green)}.card.ok .ic{color:var(--green)}
+.card.warn{border-left:3px solid var(--amber)}.card.warn .ic{color:var(--amber)}
+.card.key{border-left:3px solid var(--green)}.card.key .ic{color:var(--green)}
+.card code,.lead code,td code{font:12px/1.5 var(--mono);color:var(--blue);background:var(--paper3);padding:2px 5px;border-radius:4px}
+.lead{font-size:13.4px;color:var(--ink2);margin-bottom:16px;line-height:1.8}
+.lead b{color:var(--ink);font-weight:680}
+.code-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:15px}
+.code-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--paper2);border-bottom:1px solid var(--line)}
+.tl{display:flex;gap:6px}.tl i{width:10px;height:10px;border-radius:50%;display:block;background:#dcdcd5}
+.tl i:nth-child(1){background:#e3a49e}.tl i:nth-child(2){background:#e6c98d}.tl i:nth-child(3){background:#a9cfa9}
+.code-title{font:500 11.2px/1 var(--mono);color:var(--ink3);margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{margin-left:auto;font:600 11.5px/1 var(--sans);color:#fff;background:var(--black);border:1px solid var(--black);
+  padding:8px 12px;border-radius:7px;cursor:pointer;transition:.18s;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.copy:hover{background:#34343a}.copy:active{transform:translateY(1px)}
+.copyall{font:600 12px/1 var(--sans);color:#fff;background:var(--black);border:1px solid var(--black);
+  padding:10px 18px;border-radius:8px;cursor:pointer;margin:6px 0 0 auto;display:block;transition:.18s}
+.copyall:hover{background:#34343a}
+pre{margin:0;padding:18px 20px 22px;overflow:auto;max-height:560px;font:12.4px/1.75 var(--mono);
+  color:#27272c;white-space:pre;tab-size:2;background:var(--paper)}
+pre::-webkit-scrollbar{height:9px;width:9px}pre::-webkit-scrollbar-thumb{background:#cfcfc7;border-radius:10px}
+pre::-webkit-scrollbar-track{background:transparent}
+.flow{display:grid;gap:0}
+.step{display:grid;grid-template-columns:36px 1fr;gap:14px;padding-bottom:18px;position:relative}
+.step:not(:last-child):before{content:"";position:absolute;left:17px;top:38px;bottom:0;width:1px;background:linear-gradient(var(--line),transparent)}
+.step .num{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:700 12.5px/1 var(--mono);
+  color:var(--ink);background:var(--paper2);border:1px solid var(--line)}
+.step .body{padding-top:1px}.step h4{font-size:13.8px;font-weight:690;margin-bottom:4px}
+.step p{font-size:12.8px;color:var(--ink2);line-height:1.72}
+.step .tag{font:500 10px/1 var(--mono);color:var(--amber);background:#fbf4e6;padding:3px 7px;border-radius:5px;margin-left:8px;white-space:nowrap}
+.tbl,table{width:100%;border-collapse:collapse;font-size:12.8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td,th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2)}
+.tbl th,th{color:var(--ink3);font:600 10.5px/1.5 var(--mono);letter-spacing:.4px;background:var(--paper2);font-weight:600}
+.tbl th{width:180px}
+.prompt-block{margin-bottom:24px}
+.pb-head{display:flex;align-items:baseline;gap:11px;margin-bottom:10px;flex-wrap:wrap}
+.pb-head .idx{font:700 11px/1 var(--mono);color:#fff;background:var(--black);padding:5px 8px;border-radius:6px}
+.pb-head h3{font-size:15px;font-weight:710}
+.pb-head .desc{font-size:11.8px;color:var(--ink3)}
+.checks{display:grid;gap:8px}
+.check{display:flex;align-items:flex-start;gap:11px;font-size:13px;color:var(--ink2);background:var(--paper);
+  border:1px solid var(--line);border-radius:9px;padding:10px 14px}
+.check .box{width:17px;height:17px;flex:0 0 auto;border:1.5px solid var(--green);border-radius:5px;margin-top:2px;
+  display:grid;place-items:center;color:var(--green);font:bold 11px/1 var(--sans)}
+.check b{color:var(--ink);font-weight:680}
+.kv{font:12px/1.95 var(--mono);color:var(--ink2)}.kv b{color:var(--blue);font-weight:650}
+.idxcard{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;transition:.18s;position:relative;overflow:hidden}
+.idxcard:hover{border-color:#c6c6bd;box-shadow:0 8px 28px rgba(17,17,19,.06);transform:translateY(-2px)}
+.idxcard .tag{font:600 10px/1 var(--mono);color:var(--ink3);letter-spacing:1px}
+.idxcard .arw{position:absolute;right:20px;top:20px;color:var(--ink3);font:16px/1 var(--mono)}
+.idxcard h3{font-size:16px;font-weight:720;margin:10px 0 7px;letter-spacing:-.2px}
+.idxcard p{font-size:12.6px;color:var(--ink2);line-height:1.7}
+.stat{display:flex;gap:26px;flex-wrap:wrap;padding:18px 22px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.stat .s b{display:block;font:700 22px/1.2 var(--mono);letter-spacing:-.6px}
+.stat .s span{font:500 10.5px/1.6 var(--mono);color:var(--ink3);letter-spacing:.5px}
+.toast,#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(18px);background:var(--black);color:#fff;
+  font:600 13px/1 var(--sans);padding:11px 20px;border-radius:9px;opacity:0;pointer-events:none;transition:.25s;
+  box-shadow:0 10px 30px rgba(0,0,0,.16);z-index:99}
+.toast.show,#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:space-between;font:11.5px/1.7 var(--mono);color:var(--ink3)}
+footer b{color:var(--ink2);font-weight:650}
+@media(max-width:900px){body{padding-left:0}.side{position:static;width:auto;inset:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
+  .brand{border:0;padding:0 0 8px;margin:0}.nav{flex-direction:row;overflow-x:auto;gap:3px;padding-bottom:2px}
+  .nav .grp{display:none}.nav a{white-space:nowrap;padding:8px 10px}.side-ft{display:none}
+  .topbar{padding:0 20px}.wrap{padding:30px 20px 70px}}
+@media print{.side,.topbar,.copy,.copyall,.toast,#toast{display:none!important}body{padding:0}.wrap{max-width:none}}
+</style></head><body>
+<aside class="side">
+<div class="brand"><span class="logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111113" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="18" cy="17" r="2.5" fill="#111113" stroke="none"/></svg></span><div><b>DSH · PLUGINS</b><small>BY @zixing-ming</small></div></div>
+<nav class="nav">
+<div class="grp">Overview</div>
+<a href="index.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><span>总览</span></a>
+<div class="grp">Owned · @zixing-ming</div>
+<a href="plugin-compaction.html" class="on"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>上下文压缩</span></a>
+<a href="plugin-goal-recovery.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>目标恢复</span></a>
+<a href="plugin-entry-launcher.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>入口启动器</span></a>
+<div class="grp">Third party</div>
+<a href="third-party-download.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2v12M2 8h12"/></svg><span>第三方插件下载</span></a>
+</nav><div class="side-ft"><span class="ver">DOCS · 2026-12 · 发布整理版</span></div></aside>
+<div class="topbar">DSH DOCS <span class="sep">/</span> <b>OWNED · 上下文压缩</b><span class="right">LOCAL DOCS · OFFLINE</span></div>
+<div class="wrap">
+
+<header>
+  <div class="badge mine"><span class="dot"></span>OWNED PLUGIN 01 · @zixing-ming</div>
+  <h1>上下文压缩</h1>
+  <p class="sub">通过 ID 触发的上下文压缩能力：诊断换模型报错、压缩失败、偶发 400；补齐容量声明、让摘要请求走轻量通道、按实际模型摘图片；最后打开自动压缩。</p>
+  <div style="margin-top:16px"><span class="author mine">作者 · @zixing-ming</span></div>
+  <div class="chips">
+    <span class="chip">类型 <b>自写插件 / Skill</b></span>
+    <span class="chip">场景 <b>外挂模型 × 上下文</b></span>
+    <span class="chip">验收 <b>12 项自检全过</b></span>
+    <span class="chip">日常操作 <b>零手工</b></span>
+  </div>
+</header>
+<section>
+  <div class="sec-h"><span class="n">01</span><h2>问题与根因</h2><span class="hint">先看现象，再看根因</span></div>
+  <div class="grid g3">
+    <div class="card rule"><span class="ic">SYMPTOM 01</span><h3>换模型就报错回滚</h3><p>切换模型时算不出上下文容量，报 <code>MODEL_SWITCH_COMPACTION_FAILED</code> 并把模型退回。</p></div>
+    <div class="card rule"><span class="ic">SYMPTOM 02</span><h3>手动压缩压不出来</h3><p><code>/compact</code> 报「压不出有用的摘要」——摘要请求太大又带工具说明和图片，被上游拒了。</p></div>
+    <div class="card rule"><span class="ic">SYMPTOM 03</span><h3>偶发 400</h3><p>主模型失败降级到不支持图片的模型时，图片没摘掉，上游硬拒。</p></div>
+  </div>
+  <div class="flow" style="margin-top:16px">
+    <div class="step"><div class="num">1</div><div class="body"><h4>外挂插件没报「我能装多少」<span class="tag">根因 · 最核心</span></h4><p>适配器 <code>resolveModel()</code> 只报输出上限，没报 <code>contextWindow</code>，压缩器拿不到就抛错。</p></div></div>
+    <div class="step"><div class="num">2</div><div class="body"><h4>降级时按错了模型判断图片</h4><p>按主模型决定要不要带图片，降级到不支持图片的模型时图片还在请求里，导致 400。</p></div></div>
+    <div class="step"><div class="num">3</div><div class="body"><h4>摘要请求太大又太重</h4><p>完整历史 + 工具说明 + 图片，又大又容易被拒，摘要自然出不来。</p></div></div>
+  </div>
+</section>
+<section>
+  <div class="sec-h"><span class="n">02</span><h2>五段 Prompt</h2><span class="hint">一键复制 · 尖括号内容替换后使用</span></div>
+  <p class="lead">每段都是<b>自包含</b>指令，可直接复制给任意会读写文件、会执行命令的 Agent。按 1→5 顺序使用；只有排查新问题时才回到第 1 段。</p>
+<div class="prompt-block"><div class="pb-head"><span class="idx">01</span><h3>定位问题的 Prompt</h3><span class="desc">只诊断、不改文件，产出带行号的根因链</span></div>
+<div class="code-card"><div class="code-bar"><span class="tl"><i></i><i></i><i></i></span>
+<span class="code-title">01-diagnose.prompt.md</span><button class="copy"><span>复制 Prompt</span></button></div>
+<pre># 角色
+你是「DeepSeek Harness（DSH）故障诊断 Agent」。目标：面对一个外挂模型插件在换模型、长会话、手动压缩时报错，用可回链的源码证据定位根因。禁止靠猜，禁止在没有证据时下结论。
+
+# 输入
+把终端里完整的报错原文贴在这里（保留英文原句，尤其是 error code 与配置字段名）：
+&lt;粘贴报错原文&gt;
+
+# 铁律
+1. 先读原文再动手：所有结论必须能指到某个文件的某一行；查不到就写「未找到」，不许编路径。
+2. 实测路径：DSH_HOME 会把文档里的 ~/.dsh 重定向到别处，必须以实测环境变量和安装目录为准，不要想当然去 C:\Users\&lt;用户&gt;\.dsh 找。
+3. 分层归因：把「报错现象 → 直接触发点 → 底层契约缺失」分三层写清，不要把几个报错混成一个。
+4. 密钥零接触：任何 token / cookie 不读值、不写盘、不进日志、不进回复。
+5. 只诊断不修改：这一阶段不改任何文件，产出报告即可。
+
+# 步骤
+1. 收集报错钩子：抄出关键串，例如 no context capacity for &lt;provider&gt;/&lt;model&gt;、MODEL_SWITCH_COMPACTION_FAILED、Compaction could not produce a useful summary、LLM_ERROR 400 ... rejected by an internal MaaS component。
+2. 锚定环境：执行 hostname / whoami；读 DSH_HOME；交叉确认真实安装根与目标 profile；记录 DSH 版本。
+3. 反查源码：对每个关键串，在整个 DSH 安装目录与 app.asar 里搜索，记下命中的文件与行号。
+4. 定位压缩器契约：找到抛出 no context capacity 的那一行，读它前面的判断，确认它到底要求 resolveModelInfo() 返回什么字段（通常是 info.context.contextWindow）。
+5. 对比适配器：把内置适配器（dsh-llm-deepseek 一类）的 resolveModel() 与外挂插件的 resolveModel() 并排列出返回值差异——外挂通常缺 context.contextWindow。
+6. 查 400 来源：搜插件里的图片支持名单与注释，确认哪个模型不接受图片；再看降级路径是否按「实际候选模型」重新判断图片，还是错按主模型。
+7. 输出根因链：逐条写「现象 → 触发点（文件:行）→ 根因（缺什么）→ 证据」。
+
+# 交付
+一份根因报告：每个报错各自的文件:行号、底层缺口、它们是否同一个根因，以及建议的修复范围。全程不修改任何文件。</pre></div>
+</div><div class="prompt-block"><div class="pb-head"><span class="idx">02</span><h3>修复的 Prompt</h3><span class="desc">三处最小改动，改前备份，改完自检</span></div>
+<div class="code-card"><div class="code-bar"><span class="tl"><i></i><i></i><i></i></span>
+<span class="code-title">02-fix.prompt.md</span><button class="copy"><span>复制 Prompt</span></button></div>
+<pre># 角色
+你是「DSH 外挂模型插件修复 Agent」。目标：在已定位「缺 contextWindow 声明 / 摘要请求过大 / 降级未摘图片」三个缺口后，做最小改动修复，保证可回滚、重启不丢。
+
+# 前置
+先跑一次「定位 Prompt」拿到根因链；没跑就不要改。改任何文件前先备份，备份名带日期后缀。
+
+# 铁律
+1. 改前备份：每个要改的文件先复制成 .bak-&lt;日期&gt;，列出备份清单。
+2. 只补不改：保留原有逻辑，只追加缺失字段与分支，不做重写。
+3. 配置分层：默认值写进插件常量，磁盘值写进运行时配置，两者都要能在启动时合并读取（否则重启就丢）。
+4. 实测验证：改完必须做语法检查 + 一键自检，不许只改不验、也不许谎报成功。
+
+# 修复点 1 · 补容量声明（治换模型报错与压缩失败）
+在适配器 resolveModel() 的返回值里加 context: { contextWindow }，常量默认 200000。取这个值要保证预算为正：W - O - B = 200000 - 输出上限 - headroom(65536) &gt; 0。同时：
+- 运行时的默认配置里加 contextWindow；
+- 从 &lt;DSH_HOME&gt;/orcaterm-config.json 合并该字段（确保重启不丢）；
+- 同步更新插件自带 cordis.patch.yml 里的示例值。
+
+# 修复点 2 · 摘要请求走轻量通道（治 /compact 失败与 400）
+识别 purpose === "compaction" 的请求，对它：
+- 历史裁得更紧（阈值 6 万字符、目标 4 万）；
+- 不带图片 files；
+- 不注入工具说明；
+- 输出上限夹到 8096。
+
+# 修复点 3 · 按实际模型摘图片（治降级 400）
+图片识别判断必须基于「实际要发送的那个候选模型」，而不是主模型。降级到不支持图片的模型（如 glm-5.3）时，把 files 置空。
+
+# 验收
+1. 对改动的 .js 做 node --check 语法检查。
+2. 写一键自检脚本：真实执行 resolveModel() 断言 context.contextWindow 为正整数；mock 上游发一次 compaction 请求，断言 files 为空、工具说明为空、输出上限 8096、历史被裁剪。
+3. 重启 DSH 后读在线状态接口，确认 contextWindow 已加载为新值。
+
+# 交付
+改动文件清单、备份后缀、每项修复对应的自检结果、重启后的在线状态。</pre></div>
+</div><div class="prompt-block"><div class="pb-head"><span class="idx">03</span><h3>让它自动的 Prompt</h3><span class="desc">打开自动压缩，并调到正确触发时机</span></div>
+<div class="code-card"><div class="code-bar"><span class="tl"><i></i><i></i><i></i></span>
+<span class="code-title">03-automate.prompt.md</span><button class="copy"><span>复制 Prompt</span></button></div>
+<pre># 角色
+你是「DSH 压缩策略配置 Agent」。目标：把上一轮为治报错而关掉的自动压缩重新打开，并让它在正确时机触发——用户全程不用手打 /compact。
+
+# 前置铁律
+1. 先确认修复 Prompt 的第 2 步（摘要轻量通道）已完成；没做就打开自动压缩，摘要请求仍会被上游拒。
+2. 阈值必须可达：自动压缩的触发阈值要落在插件自身裁剪之前，否则长会话会先被静默丢历史，自动压缩等于没开。
+3. 用真实模块验证：不能只看配置文件写了 true，要让 DSH 压缩模块自己的校验函数确认它接受这组参数。
+
+# 步骤
+1. 在目标 profile 的 cordis.patch.yml 里给 compaction-basic 配：
+   auto: true
+   thresholdRatio: 0.4
+   maxTokens: 8192
+   headroomTokens 保持默认 65536。
+   算一遍阈值：min(contextWindow × 0.4, contextWindow - 输出上限 - headroom) = min(80000, 126368) = 80000 tokens；保留尾部约 30704 tokens，小于阈值，配置合法。
+2. 确认 80000 小于「插件裁剪字符数 ÷ 2」（200000 ÷ 2 = 100000），保证摘要先于静默裁剪发生。
+3. 自检脚本增加断言：auto=true、阈值 &lt; 插件裁剪下限；并用桩技术加载真实的 dsh-compaction-basic/lib/index.js，调它的构造函数，确认 config.auto / thresholdRatio / maxTokens 都被接受。桩只替换继承 cordis.Service 的那个基类，其余依赖走真实；临时补丁文件写在该模块的 lib 目录内以便解析依赖，跑完立即删除。
+4. 重启 DSH 使配置生效（普通启动可能被单实例锁挡回，用 explorer 通道启动更可靠）。
+
+# 验收
+自检全 PASS（含「真实模块校验自动压缩配置」那一项）；重启后在线状态正常；临时文件清理干净。
+
+# 交付
+配置项数值、阈值计算过程、自检通过项数、重启后实际监听端口。</pre></div>
+</div><div class="prompt-block"><div class="pb-head"><span class="idx">04</span><h3>手动的 Prompt</h3><span class="desc">想主动压缩时怎么做，怎么查状态</span></div>
+<div class="code-card"><div class="code-bar"><span class="tl"><i></i><i></i><i></i></span>
+<span class="code-title">04-manual.prompt.md</span><button class="copy"><span>复制 Prompt</span></button></div>
+<pre># 角色
+你是「DSH 使用说明 Agent」。目标：告诉使用者在这个修好的环境里，手动触发压缩与查看状态的全部动作。
+
+# 表达方式
+用「人在什么情况下点一下 → 系统怎么反应 → 看到什么 → 结果对不对」来讲。不堆术语，不把配置字段名当口语。明确区分「正常现象」与「真出问题」。
+
+# 内容
+1. 日常什么都不用做：长会话到阈值会自己压。只有你想主动压缩时，才在 DSH 会话里输入 /compact，它会把当前历史压成一段背景摘要，不用改任何配置。
+2. 想确认一切正常：运行 node &lt;DSH_HOME&gt;/verify-orcaterm-compaction.mjs（把 &lt;DSH_HOME&gt; 换成实测路径）。全 PASS 表示换模型、压缩、图片降级三条链路都正常；哪项 FAIL 就看那一项的中文说明。
+3. 想看当前状态：浏览器打开 http://127.0.0.1:&lt;端口&gt;/api/orcaterm/status，重点看 contextWindow 是不是 200000。端口每次重启会变，以实际监听端口为准——这是正常现象，不是故障。
+4. 想换模型：在模型选择器里正常切换即可，不会再弹「没有可用的上下文空间」，也不会把模型退回去。
+5. 什么算正常、什么算真出问题：
+   - 正常：重启后窗口是新开的、后台端口变了。
+   - 真出问题：自检出现 FAIL，或换模型再次报context capacity 类错误。
+
+# 交付
+一份不超过一页的操作说明：先说日常不用做什么，再说主动压缩怎么做，最后说怎么自查。</pre></div>
+</div><div class="prompt-block"><div class="pb-head"><span class="idx">05</span><h3>故障恢复的 Prompt</h3><span class="desc">先跑自检，按 FAIL 项决定重打哪块补丁</span></div>
+<div class="code-card"><div class="code-bar"><span class="tl"><i></i><i></i><i></i></span>
+<span class="code-title">05-recover.prompt.md</span><button class="copy"><span>复制 Prompt</span></button></div>
+<pre># 角色
+你是「DSH 故障恢复 Agent」。目标：下次这个插件又报压缩、换模型或 400 类错误时，用最短路径恢复，不乱拆、不乱卸。
+
+# 铁律
+1. 先跑自检，别先改：node &lt;DSH_HOME&gt;/verify-orcaterm-compaction.mjs，用 FAIL 项定位，不要凭感觉动配置。
+2. 不删用户数据：不卸载插件、不清会话、不动凭证。
+3. 备份先行：任何重打补丁前，先备份现状（带日期后缀）。
+
+# 决策表
+- FAIL「resolveModel 返回 context.contextWindow」或「压缩容量预算」→ 插件升级把容量声明补丁冲掉了：按修复 Prompt 第 1 步重补（resolveModel + service 合并 + 配置文件）。
+- FAIL「摘要请求走轻量安全路径」或「请求体实测」→ 图片 / 工具说明 / 裁剪的补丁丢了：按修复 Prompt 第 2、3 步重补。
+- FAIL「DSH 自动压缩已开启」或「真实校验自动压缩配置」→ cordis.patch.yml 的 compaction-basic 覆盖被还原：重设 auto:true + thresholdRatio:0.4 + maxTokens:8192，然后重启。
+- 自检全 PASS 但仍报错 → 不是这三处补丁的问题：回到定位 Prompt，贴新报错原文重新反查源码，不要硬改配置碰运气。
+- 换模型报 MODEL_SWITCH_COMPACTION_FAILED 且自检 PASS → 多半是改了配置没重启：重启 DSH 再试。
+
+# 重启 DSH 的正确方式
+- 普通 Start-Process 可能因单实例锁立即退出；用 explorer 通道启动（explorer.exe "&lt;DeepSeek Harness.exe 路径&gt;"）更可靠。
+- 若有更高权限的残留空壳进程杀不掉：只要它无窗口、不占端口，就不影响使用，不必强杀；重启电脑后自然消失。
+- 重启后端口会变，重新查监听端口再访问状态接口。
+
+# 交付
+先给自检结果，再给「属于哪一类问题 + 按哪一步重补」，最后给重启后的端口。全程用大白话，不把内部字段名堆给用户。</pre></div>
+</div>
+</section>
+<footer><span>作者 <b>@zixing-ming</b> · 自写插件</span><span>基于 DSH × OrcaTerm 真机实战提炼</span></footer>
+
+<script>
+  const toast = document.getElementById('toast');
+  let timer;
+  document.querySelectorAll('.copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.closest('.code-card').querySelector('pre').textContent;
+      const label = btn.querySelector('span');
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) { const ta=document.createElement('textarea'); ta.value=text;
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+      label.textContent = '已复制 ✓'; toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => { toast.classList.remove('show'); label.textContent = btn.dataset.label || '复制 Prompt'; }, 2200);
+    });
+  });
+</script>
+<div class="toast" id="toast">已复制 ✓</div>
+
+</div>
+</body></html>
