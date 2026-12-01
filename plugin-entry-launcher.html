@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>入口启动器 · @zixing-ming</title><style>
+:root{
+  --bg:#fafaf8; --paper:#fff; --paper2:#f6f6f3; --paper3:#f0f0ea;
+  --ink:#111113; --ink2:#52525b; --ink3:#8b8b93;
+  --line:#e6e6e1; --line2:#eeede8;
+  --black:#111113; --blue:#2f6fdb; --green:#0f9d6e; --amber:#a86b00; --red:#cf4a4a;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{color:var(--ink);font-family:var(--sans);line-height:1.7;background-color:var(--bg);
+  background-image:linear-gradient(rgba(17,17,19,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,19,.018) 1px,transparent 1px);
+  background-size:26px 26px;-webkit-font-smoothing:antialiased;min-height:100vh;padding-left:196px}
+a{color:inherit;text-decoration:none}
+.side{position:fixed;inset:0 auto 0 0;width:196px;background:var(--paper);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;padding:22px 14px 16px;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 18px;border-bottom:1px solid var(--line2);margin-bottom:12px}
+.brand .logo{width:34px;height:34px;flex:0 0 auto;border:1.5px solid var(--ink);border-radius:9px;display:grid;place-items:center}
+.brand b{display:block;font-size:12.5px;font-weight:740;letter-spacing:-.2px}
+.brand small{display:block;font:500 9.5px/1.5 var(--mono);color:var(--ink3);letter-spacing:.3px}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
+.nav .grp{font:600 9.5px/1 var(--mono);color:var(--ink3);letter-spacing:1.2px;padding:14px 10px 6px;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;font-size:12.6px;color:var(--ink2);transition:.16s}
+.nav a:hover{background:var(--paper2);color:var(--ink)}
+.nav a.on{background:var(--black);color:#fff;font-weight:650}
+.nav a .ic{width:15px;height:15px;flex:0 0 auto;opacity:.7}
+.nav a.on .ic{opacity:1}
+.side-ft{border-top:1px solid var(--line2);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.side-ft .ver{font:500 9.5px/1.6 var(--mono);color:var(--ink3)}
+.topbar{height:50px;border-bottom:1px solid var(--line);background:rgba(250,250,248,.92);backdrop-filter:blur(8px);
+  display:flex;align-items:center;padding:0 44px;font:500 11px/1 var(--mono);color:var(--ink3);letter-spacing:.3px;
+  position:sticky;top:0;z-index:20}
+.topbar b{color:var(--ink);font-weight:650}
+.topbar .sep{margin:0 9px;color:#c6c6bf}
+.topbar .right{margin-left:auto;font-size:10px}
+.wrap{max-width:1000px;margin:0 auto;padding:42px 44px 90px}
+header{padding:4px 0 26px;position:relative}
+.hero{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.hero-txt{flex:1 1 420px;min-width:0}
+.badge{display:inline-flex;align-items:center;gap:8px;font:600 10.5px/1 var(--mono);letter-spacing:.9px;
+  color:var(--blue);background:var(--paper);border:1px solid var(--line);padding:8px 12px;border-radius:100px;margin-bottom:18px}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.badge.mine{color:var(--ink);border-color:var(--ink)}
+.badge.theirs{color:var(--amber);border-color:#e3c98d;background:#fffaf0}
+h1{font-size:clamp(27px,4.4vw,42px);line-height:1.18;letter-spacing:-.9px;font-weight:760;color:var(--ink);margin-bottom:12px}
+.sub{font-size:15px;color:var(--ink2);max-width:790px;line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:500 11.8px/1 var(--sans);color:var(--ink2);background:var(--paper);border:1px solid var(--line);padding:8px 12px;border-radius:7px}
+.chip b{color:var(--ink);font-weight:680}
+.author{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--mono);padding:8px 13px;border-radius:7px}
+.author.mine{background:var(--ink);color:#fff}
+.author.theirs{background:#fff6e5;color:#8a5a00;border:1px solid #e8cf9a}
+section{margin-top:38px}
+section+section{border-top:1px solid var(--line);padding-top:30px}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec-h .n{font:700 11px/1 var(--mono);color:#fff;background:var(--black);width:24px;height:24px;border-radius:7px;display:grid;place-items:center}
+.sec-h h2{font-size:17px;font-weight:720;letter-spacing:-.2px}
+.sec-h .hint{font-size:11px;color:var(--ink3);margin-left:auto;font-family:var(--mono)}
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 19px;transition:.18s;position:relative;overflow:hidden}
+.card:hover{border-color:#cdcdc5;box-shadow:0 6px 22px rgba(17,17,19,.05)}
+.card .ic{font:600 10.5px/1 var(--mono);color:var(--blue);letter-spacing:.6px;margin-bottom:10px;display:block}
+.card h3{font-size:14px;font-weight:690;margin-bottom:6px;color:var(--ink)}
+.card p{font-size:12.8px;color:var(--ink2);line-height:1.72}
+.card.rule{border-left:3px solid var(--red)}.card.rule .ic{color:var(--red)}
+.card.ok{border-left:3px solid var(--green)}.card.ok .ic{color:var(--green)}
+.card.warn{border-left:3px solid var(--amber)}.card.warn .ic{color:var(--amber)}
+.card.key{border-left:3px solid var(--green)}.card.key .ic{color:var(--green)}
+.card code,.lead code,td code{font:12px/1.5 var(--mono);color:var(--blue);background:var(--paper3);padding:2px 5px;border-radius:4px}
+.lead{font-size:13.4px;color:var(--ink2);margin-bottom:16px;line-height:1.8}
+.lead b{color:var(--ink);font-weight:680}
+.code-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:15px}
+.code-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--paper2);border-bottom:1px solid var(--line)}
+.tl{display:flex;gap:6px}.tl i{width:10px;height:10px;border-radius:50%;display:block;background:#dcdcd5}
+.tl i:nth-child(1){background:#e3a49e}.tl i:nth-child(2){background:#e6c98d}.tl i:nth-child(3){background:#a9cfa9}
+.code-title{font:500 11.2px/1 var(--mono);color:var(--ink3);margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{margin-left:auto;font:600 11.5px/1 var(--sans);color:#fff;background:var(--black);border:1px solid var(--black);
+  padding:8px 12px;border-radius:7px;cursor:pointer;transition:.18s;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.copy:hover{background:#34343a}.copy:active{transform:translateY(1px)}
+.copyall{font:600 12px/1 var(--sans);color:#fff;background:var(--black);border:1px solid var(--black);
+  padding:10px 18px;border-radius:8px;cursor:pointer;margin:6px 0 0 auto;display:block;transition:.18s}
+.copyall:hover{background:#34343a}
+pre{margin:0;padding:18px 20px 22px;overflow:auto;max-height:560px;font:12.4px/1.75 var(--mono);
+  color:#27272c;white-space:pre;tab-size:2;background:var(--paper)}
+pre::-webkit-scrollbar{height:9px;width:9px}pre::-webkit-scrollbar-thumb{background:#cfcfc7;border-radius:10px}
+pre::-webkit-scrollbar-track{background:transparent}
+.flow{display:grid;gap:0}
+.step{display:grid;grid-template-columns:36px 1fr;gap:14px;padding-bottom:18px;position:relative}
+.step:not(:last-child):before{content:"";position:absolute;left:17px;top:38px;bottom:0;width:1px;background:linear-gradient(var(--line),transparent)}
+.step .num{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:700 12.5px/1 var(--mono);
+  color:var(--ink);background:var(--paper2);border:1px solid var(--line)}
+.step .body{padding-top:1px}.step h4{font-size:13.8px;font-weight:690;margin-bottom:4px}
+.step p{font-size:12.8px;color:var(--ink2);line-height:1.72}
+.step .tag{font:500 10px/1 var(--mono);color:var(--amber);background:#fbf4e6;padding:3px 7px;border-radius:5px;margin-left:8px;white-space:nowrap}
+.tbl,table{width:100%;border-collapse:collapse;font-size:12.8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td,th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2)}
+.tbl th,th{color:var(--ink3);font:600 10.5px/1.5 var(--mono);letter-spacing:.4px;background:var(--paper2);font-weight:600}
+.tbl th{width:180px}
+.prompt-block{margin-bottom:24px}
+.pb-head{display:flex;align-items:baseline;gap:11px;margin-bottom:10px;flex-wrap:wrap}
+.pb-head .idx{font:700 11px/1 var(--mono);color:#fff;background:var(--black);padding:5px 8px;border-radius:6px}
+.pb-head h3{font-size:15px;font-weight:710}
+.pb-head .desc{font-size:11.8px;color:var(--ink3)}
+.checks{display:grid;gap:8px}
+.check{display:flex;align-items:flex-start;gap:11px;font-size:13px;color:var(--ink2);background:var(--paper);
+  border:1px solid var(--line);border-radius:9px;padding:10px 14px}
+.check .box{width:17px;height:17px;flex:0 0 auto;border:1.5px solid var(--green);border-radius:5px;margin-top:2px;
+  display:grid;place-items:center;color:var(--green);font:bold 11px/1 var(--sans)}
+.check b{color:var(--ink);font-weight:680}
+.kv{font:12px/1.95 var(--mono);color:var(--ink2)}.kv b{color:var(--blue);font-weight:650}
+.idxcard{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;transition:.18s;position:relative;overflow:hidden}
+.idxcard:hover{border-color:#c6c6bd;box-shadow:0 8px 28px rgba(17,17,19,.06);transform:translateY(-2px)}
+.idxcard .tag{font:600 10px/1 var(--mono);color:var(--ink3);letter-spacing:1px}
+.idxcard .arw{position:absolute;right:20px;top:20px;color:var(--ink3);font:16px/1 var(--mono)}
+.idxcard h3{font-size:16px;font-weight:720;margin:10px 0 7px;letter-spacing:-.2px}
+.idxcard p{font-size:12.6px;color:var(--ink2);line-height:1.7}
+.stat{display:flex;gap:26px;flex-wrap:wrap;padding:18px 22px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.stat .s b{display:block;font:700 22px/1.2 var(--mono);letter-spacing:-.6px}
+.stat .s span{font:500 10.5px/1.6 var(--mono);color:var(--ink3);letter-spacing:.5px}
+.toast,#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(18px);background:var(--black);color:#fff;
+  font:600 13px/1 var(--sans);padding:11px 20px;border-radius:9px;opacity:0;pointer-events:none;transition:.25s;
+  box-shadow:0 10px 30px rgba(0,0,0,.16);z-index:99}
+.toast.show,#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:space-between;font:11.5px/1.7 var(--mono);color:var(--ink3)}
+footer b{color:var(--ink2);font-weight:650}
+@media(max-width:900px){body{padding-left:0}.side{position:static;width:auto;inset:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
+  .brand{border:0;padding:0 0 8px;margin:0}.nav{flex-direction:row;overflow-x:auto;gap:3px;padding-bottom:2px}
+  .nav .grp{display:none}.nav a{white-space:nowrap;padding:8px 10px}.side-ft{display:none}
+  .topbar{padding:0 20px}.wrap{padding:30px 20px 70px}}
+@media print{.side,.topbar,.copy,.copyall,.toast,#toast{display:none!important}body{padding:0}.wrap{max-width:none}}
+</style></head><body>
+<aside class="side">
+<div class="brand"><span class="logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111113" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="18" cy="17" r="2.5" fill="#111113" stroke="none"/></svg></span><div><b>DSH · PLUGINS</b><small>BY @zixing-ming</small></div></div>
+<nav class="nav">
+<div class="grp">Overview</div>
+<a href="index.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><span>总览</span></a>
+<div class="grp">Owned · @zixing-ming</div>
+<a href="plugin-compaction.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>上下文压缩</span></a>
+<a href="plugin-goal-recovery.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>目标恢复</span></a>
+<a href="plugin-entry-launcher.html" class="on"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>入口启动器</span></a>
+<div class="grp">Third party</div>
+<a href="third-party-download.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2v12M2 8h12"/></svg><span>第三方插件下载</span></a>
+</nav><div class="side-ft"><span class="ver">DOCS · 2026-12 · 发布整理版</span></div></aside>
+<div class="topbar">DSH DOCS <span class="sep">/</span> <b>OWNED · 入口启动器</b><span class="right">LOCAL DOCS · OFFLINE</span></div>
+<div class="wrap">
+
+<header>
+  <div class="badge mine"><span class="dot"></span>OWNED PLUGIN 03 · @zixing-ming</div>
+  <h1>入口启动器</h1>
+  <p class="sub">dsh-entry-launcher —— 侧边栏功能入口插件。自动扫描工作区文件 + HTML 页面入口，在 DSH 侧边栏生成可点击的功能列表。下面是本机工作区的真实源码，逐字封装。</p>
+  <div style="margin-top:16px"><span class="author mine">作者 · @zixing-ming</span></div>
+  <div class="chips">
+    <span class="chip">版本 <b>0.1.0</b></span>
+    <span class="chip">来源 <b>本机工作区</b></span>
+    <span class="chip">许可 <b>MIT</b></span>
+    <span class="chip">文件 <b>5 个</b></span>
+  </div>
+</header>
+<section>
+  <div class="sec-h"><span class="n">01</span><h2>它做什么</h2><span class="hint">自写插件 ①</span></div>
+  <div class="card"><span class="ic">OVERVIEW</span><h3>侧边栏功能入口</h3><p>入口来自 profile 配置里的固定清单，面板由插件提供；不依赖任何对话，DSH 一启动就能用。三种入口：<code>frame</code>（http 服务）、<code>html</code>（本地页面）、<code>file</code>（交给系统打开）。</p></div>
+  <div class="card rule" style="margin-top:12px"><span class="ic">SAFETY</span><h3>安全边界</h3><p>路径必须落在工作区根内；可执行文件既不列出也拒绝打开；可达性探测只允许 loopback，防止变成 SSRF 跳板。</p></div>
+</section>
+<section>
+  <div class="sec-h"><span class="n">02</span><h2>完整源码</h2><span class="hint">逐个复制 · 逐字保存</span></div>
+
+<div class="code-card"><div class="code-bar"><span class="tl"><i></i><i></i><i></i></span>
+<span class="code-title">dsh-entry-launcher/package.json</span><button class="copy"><span>复制</span></button></div>
+<pre>{
+  "name": "dsh-entry-launcher",
+  "version": "0.1.0",
+  "description": "A sidebar console of functional entries: auto-scanned files from the workspace plus HTML page entries that open in the system browser.",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  }
+}
+</pre></div>
+
+<div class="code-card"><div class="code-bar"><span class="tl"><i></i><i></i><i></i></span>
+<span class="code-title">dsh-entry-launcher/cordis.patch.yml</span><button class="copy"><span>复制</span></button></div>
+<pre># dsh-entry-launcher bundle patch: inserts this plugin into the profile layer stack.
+- insert:
+    - id: dsh-entry-launcher
+      name: 'dsh-entry-launcher'
+
+# Config must ride on a separate id-targeted entry: `insert` entries carry the
+# inserted list and nothing else, so a `config:` key beside it would be ignored.
+- id: dsh-entry-launcher
+  config:
+    entriesDir: entries
+    allowOutsideWorkspace: false
+</pre></div>
+
+<div class="code-card"><div class="code-bar"><span class="tl"><i></i><i></i><i></i></span>
+<span class="code-title">dsh-entry-launcher/lib/index.js</span><button class="copy"><span>复制</span></button></div>
+<pre>/**
+ * dsh-entry-launcher host entry.
+ *
+ * A fixed console of entries, independent of any agent turn: the list comes
+ * from the profile config, the panel comes from the client bundle, and the
+ * routes below serve it. Nothing here consults a model, so the console is
+ * available whenever DSH itself is running.
+ *
+ * Entry kinds:
+ *   frame — an http(s) service embedded in the panel (and openable in a browser)
+ *   html  — a local .html file served same-origin, so it embeds without the
+ *           browser's file:// restriction
+ *   file  — anything else on disk, listed for "open with its default program"
+ *
+ * Plus a directory scan, so dropping a file into `entries/` also creates one.
+ */
+
+import { spawn } from 'node:child_process'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { extname, join, normalize, resolve, sep } from 'node:path'
+
+export const name = 'dsh-entry-launcher'
+
+export const inject = ['webServer']
+
+const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.svg', '.ico'])
+const PAGE_EXTS = new Set(['.html', '.htm', '.mhtml'])
+
+/** Never listed and never opened: these are code, not console entries. */
+const BLOCKED_EXTS = new Set([
+  '.exe', '.dll', '.sys', '.bat', '.cmd', '.com', '.ps1', '.psm1', '.vbs', '.vbe',
+  '.js', '.mjs', '.cjs', '.wsf', '.wsh', '.msi', '.scr', '.hta', '.jar', '.py', '.pyw',
+  '.sh', '.bash', '.reg', '.lnk', '.url', '.appref-ms',
+])
+
+const PREVIEW_LIMIT = 8 * 1024 * 1024
+const HTML_LIMIT = 16 * 1024 * 1024
+const PROBE_TIMEOUT = 1800
+
+function sendJson(response, status, body) {
+  const payload = JSON.stringify(body)
+  response.writeHead(status, {
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': Buffer.byteLength(payload),
+    'cache-control': 'no-store',
+  })
+  response.end(payload)
+}
+
+function sendBytes(response, status, data, type, extra) {
+  response.writeHead(status, {
+    'content-type': type,
+    'content-length': data.length,
+    'cache-control': 'no-store',
+    ...(extra ?? {}),
+  })
+  response.end(data)
+}
+
+function readJsonBody(request) {
+  return new Promise((resolvePromise, rejectPromise) =&gt; {
+    const chunks = []
+    let size = 0
+    request.on('data', (chunk) =&gt; {
+      size += chunk.length
+      if (size &gt; 1024 * 1024) {
+        rejectPromise(new Error('body too large'))
+        request.destroy()
+        return
+      }
+      chunks.push(chunk)
+    })
+    request.on('end', () =&gt; {
+      if (chunks.length === 0) return resolvePromise({})
+      try {
+        resolvePromise(JSON.parse(Buffer.concat(chunks).toString('utf8')))
+      } catch {
+        rejectPromise(new Error('invalid json'))
+      }
+    })
+    request.on('error', rejectPromise)
+  })
+}
+
+/** True when `target` is `dir` itself or sits under it. */
+function isInside(dir, target) {
+  const root = resolve(dir)
+  const full = resolve(target)
+  if (full === root) return true
+  return full.startsWith(root.endsWith(sep) ? root : root + sep)
+}
+
+function isInsideAny(roots, target) {
+  return roots.some((root) =&gt; isInside(root, target))
+}
+
+function fileStat(path) {
+  try {
+    return statSync(path)
+  } catch {
+    return undefined
+  }
+}
+
+function queryParam(request, name) {
+  try {
+    return new URL(request.url ?? '', 'http://localhost').searchParams.get(name) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+function buildRoots(ctx, config) {
+  const roots = []
+  const push = (value) =&gt; {
+    if (typeof value !== 'string' || value.trim() === '') return
+    roots.push(resolve(value.trim()))
+  }
+  const workspaceCtx = ctx.get('workspace')
+  const dir = workspaceCtx &amp;&amp; typeof workspaceCtx === 'object'
+    ? (workspaceCtx.dir ?? workspaceCtx.path ?? workspaceCtx.root)
+    : undefined
+  if (typeof dir === 'string' &amp;&amp; dir.trim() !== '') push(dir)
+
+  const extra = Array.isArray(config.roots) ? config.roots : []
+  for (const root of extra) push(root)
+  return [...new Set(roots)]
+}
+
+/**
+ * Fixed entries from config, resolved to absolute paths.
+ *
+ * This is the "fixed entry" half: the list lives in the profile's
+ * cordis.patch.yml, so it survives restarts and does not depend on any
+ * conversation having happened.
+ */
+function normalizeEntries(raw, workspaceRoot) {
+  const list = Array.isArray(raw) ? raw : []
+  const out = []
+  for (const item of list) {
+    if (item === null || typeof item !== 'object') continue
+    const title = typeof item.title === 'string' ? item.title.trim() : ''
+    if (title === '') continue
+    const id = typeof item.id === 'string' &amp;&amp; item.id.trim() !== '' ? item.id.trim() : title
+    const kind = item.type === 'frame' ? 'frame' : item.type === 'html' ? 'html' : 'file'
+
+    if (kind === 'frame') {
+      const url = typeof item.url === 'string' ? item.url.trim() : ''
+      if (!/^https?:\/\//i.test(url)) continue
+      out.push({ id, title, kind, url, note: typeof item.note === 'string' ? item.note : undefined })
+      continue
+    }
+
+    const rel = typeof item.path === 'string' ? item.path.trim() : ''
+    if (rel === '') continue
+    const path = resolve(workspaceRoot ?? '.', rel)
+    const info = fileStat(path)
+    out.push({
+      id,
+      title,
+      kind,
+      path,
+      exists: info !== undefined,
+      bytes: info?.size,
+      note: typeof item.note === 'string' ? item.note : undefined,
+    })
+  }
+  return out
+}
+
+function describeFile(file, index) {
+  const ext = extname(file).toLowerCase()
+  if (BLOCKED_EXTS.has(ext)) return undefined
+  const info = fileStat(file)
+  if (info === undefined || !info.isFile()) return undefined
+  return {
+    id: `file-${index}`,
+    title: file.split(/[\\/]/).pop() ?? file,
+    kind: PAGE_EXTS.has(ext) ? 'html' : 'file',
+    path: file,
+    exists: true,
+    bytes: info.size,
+    modifiedAt: info.mtimeMs,
+  }
+}
+
+function scanDir(dir, roots) {
+  if (!existsSync(dir)) return { entries: [], missing: true }
+  let names
+  try {
+    names = readdirSync(dir)
+  } catch {
+    return { entries: [], missing: true }
+  }
+  const entries = []
+  for (const entry of names.sort()) {
+    const full = join(dir, entry)
+    if (!isInsideAny(roots, full)) continue
+    const described = describeFile(full, entries.length)
+    if (described !== undefined) entries.push(described)
+  }
+  return { entries, missing: false }
+}
+
+const MIME = {
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
+  '.webp': 'image/webp', '.bmp': 'image/bmp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
+}
+
+/**
+ * Start the OS opener and detach.
+ *
+ * `shell.openPath` exists inside the Electron host but is not published as a
+ * plugin-facing service, so the same operation is performed one layer down.
+ * A URL goes through `start` as well: that is what hands it to the default
+ * browser without a shell expanding the argument.
+ */
+function openExternally(target) {
+  if (process.platform === 'win32') {
+    const child = spawn('cmd', ['/c', 'start', '""', target], {
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true,
+    })
+    child.unref()
+    return
+  }
+  const command = process.platform === 'darwin' ? 'open' : 'xdg-open'
+  const child = spawn(command, [target], { detached: true, stdio: 'ignore' })
+  child.unref()
+}
+
+/** Reachability probe, loopback only: this must not become an SSRF gadget. */
+async function probeUrl(url) {
+  let parsed
+  try {
+    parsed = new URL(url)
+  } catch {
+    return { up: false, reason: 'bad-url' }
+  }
+  if (!/^https?:$/.test(parsed.protocol)) return { up: false, reason: 'bad-protocol' }
+  const host = parsed.hostname
+  const loopback = host === '127.0.0.1' || host === 'localhost' || host === '::1' || host === '[::1]'
+  if (!loopback) return { up: false, reason: 'not-loopback' }
+
+  const controller = new AbortController()
+  const timer = setTimeout(() =&gt; controller.abort(), PROBE_TIMEOUT)
+  try {
+    const response = await fetch(parsed, { signal: controller.signal, redirect: 'manual' })
+    return { up: response.status &lt; 500, status: response.status }
+  } catch (error) {
+    return { up: false, reason: error?.name === 'AbortError' ? 'timeout' : 'unreachable' }
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+export function apply(ctx, config = {}) {
+  const roots = buildRoots(ctx, config)
+  const workspaceRoot = roots[0]
+  const webServer = ctx.get('webServer')
+  if (!webServer || typeof webServer.register !== 'function') return
+
+  const dirName = typeof config.entriesDir === 'string' &amp;&amp; config.entriesDir.trim() !== ''
+    ? config.entriesDir.trim()
+    : 'entries'
+
+  const fixed = normalizeEntries(config.entries, workspaceRoot)
+
+  const registerRoute = (path, handler) =&gt; {
+    const off = webServer.register({ kind: 'exact', path, handler })
+    return typeof off === 'function' ? off : () =&gt; {}
+  }
+
+  const disposers = [
+    registerRoute('/dsh-entry-launcher/api/entries', async (request, response) =&gt; {
+      if (request.method !== 'GET') {
+        response.writeHead(405, { allow: 'GET' })
+        response.end()
+        return
+      }
+      const targetDir = workspaceRoot !== undefined ? join(workspaceRoot, dirName) : ''
+      const scanned = targetDir === '' ? { entries: [], missing: true } : scanDir(targetDir, roots)
+      const fixedIds = new Set(fixed.map((item) =&gt; item.id))
+      const scannedEntries = scanned.entries.filter((item) =&gt; !fixedIds.has(item.id))
+      sendJson(response, 200, {
+        entries: [...fixed, ...scannedEntries],
+        missing: scanned.missing,
+        dirName,
+        workspaceRoot: workspaceRoot ?? null,
+      })
+    }),
+
+    // Serves a local .html file same-origin so the panel can embed it. Without
+    // this the browser refuses to frame a file:// document.
+    registerRoute('/dsh-entry-launcher/api/html', async (request, response) =&gt; {
+      if (request.method !== 'GET') {
+        response.writeHead(405, { allow: 'GET' })
+        response.end()
+        return
+      }
+      const raw = queryParam(request, 'path')
+      if (raw === '') {
+        sendJson(response, 400, { error: 'bad-request', reason: 'path is required' })
+        return
+      }
+      const full = resolve(normalize(raw))
+      if (!isInsideAny(roots, full)) {
+        sendJson(response, 403, { error: 'forbidden' })
+        return
+      }
+      const info = fileStat(full)
+      if (info === undefined || !info.isFile()) {
+        sendJson(response, 404, { error: 'not-found' })
+        return
+      }
+      if (!PAGE_EXTS.has(extname(full).toLowerCase())) {
+        sendJson(response, 415, { error: 'unsupported', reason: 'not an html file' })
+        return
+      }
+      if (info.size &gt; HTML_LIMIT) {
+        sendJson(response, 413, { error: 'too-large' })
+        return
+      }
+      try {
+        sendBytes(response, 200, readFileSync(full), 'text/html; charset=utf-8', {
+          'x-frame-options': 'SAMEORIGIN',
+        })
+      } catch {
+        sendJson(response, 404, { error: 'not-found' })
+      }
+    }),
+
+    registerRoute('/dsh-entry-launcher/api/preview', async (request, response) =&gt; {
+      if (request.method !== 'GET') {
+        response.writeHead(405, { allow: 'GET' })
+        response.end()
+        return
+      }
+      const raw = queryParam(request, 'path')
+      if (raw === '') {
+        sendJson(response, 400, { error: 'bad-request', reason: 'path is required' })
+        return
+      }
+      const full = resolve(normalize(raw))
+      if (!isInsideAny(roots, full)) {
+        sendJson(response, 403, { error: 'forbidden' })
+        return
+      }
+      const info = fileStat(full)
+      if (info === undefined || !info.isFile()) {
+        sendJson(response, 404, { error: 'not-found' })
+        return
+      }
+      if (!IMAGE_EXTS.has(extname(full).toLowerCase())) {
+        sendJson(response, 415, { error: 'unsupported' })
+        return
+      }
+      if (info.size &gt; PREVIEW_LIMIT) {
+        sendJson(response, 413, { error: 'too-large' })
+        return
+      }
+      try {
+        sendBytes(response, 200, readFileSync(full), MIME[extname(full).toLowerCase()] ?? 'application/octet-stream')
+      } catch {
+        sendJson(response, 404, { error: 'not-found' })
+      }
+    }),
+
+    registerRoute('/dsh-entry-launcher/api/probe', async (request, response) =&gt; {
+      if (request.method !== 'GET') {
+        response.writeHead(405, { allow: 'GET' })
+        response.end()
+        return
+      }
+      const url = queryParam(request, 'url')
+      if (url === '') {
+        sendJson(response, 400, { error: 'bad-request', reason: 'url is required' })
+        return
+      }
+      sendJson(response, 200, await probeUrl(url))
+    }),
+
+    registerRoute('/dsh-entry-launcher/api/open', async (request, response) =&gt; {
+      if (request.method !== 'POST') {
+        response.writeHead(405, { allow: 'POST' })
+        response.end()
+        return
+      }
+      let body
+      try {
+        body = await readJsonBody(request)
+      } catch (error) {
+        sendJson(response, 400, { error: 'bad-request', reason: error.message })
+        return
+      }
+
+      // A URL is the "open in browser" half and needs no filesystem authority.
+      const url = typeof body.url === 'string' ? body.url.trim() : ''
+      if (url !== '') {
+        if (!/^https?:\/\//i.test(url)) {
+          sendJson(response, 400, { error: 'bad-request', reason: 'only http(s) urls' })
+          return
+        }
+        try {
+          openExternally(url)
+          sendJson(response, 200, { ok: true, url })
+        } catch (error) {
+          sendJson(response, 500, { error: 'open-failed', reason: error.message })
+        }
+        return
+      }
+
+      const target = typeof body.path === 'string' ? body.path.trim() : ''
+      if (target === '') {
+        sendJson(response, 400, { error: 'bad-request', reason: 'path or url is required' })
+        return
+      }
+      const full = resolve(normalize(target))
+      if (!isInsideAny(roots, full)) {
+        sendJson(response, 403, { error: 'forbidden', reason: 'path is outside every allowed root' })
+        return
+      }
+      const info = fileStat(full)
+      if (info === undefined || !info.isFile()) {
+        sendJson(response, 404, { error: 'not-found' })
+        return
+      }
+      if (BLOCKED_EXTS.has(extname(full).toLowerCase())) {
+        sendJson(response, 403, { error: 'forbidden', reason: 'executable files are never opened' })
+        return
+      }
+      try {
+        openExternally(full)
+        sendJson(response, 200, { ok: true, path: full })
+      } catch (error) {
+        sendJson(response, 500, { error: 'open-failed', reason: error.message })
+      }
+    }),
+  ]
+
+  ctx.effect(() =&gt; () =&gt; {
+    for (const off of disposers) {
+      try {
+        off()
+      } catch {
+        // Teardown must not wedge the profile on a route already gone.
+      }
+    }
+  })
+}
+</pre></div>
+
+<div class="code-card"><div class="code-bar"><span class="tl"><i></i><i></i><i></i></span>
+<span class="code-title">dsh-entry-launcher/client/client.js</span><button class="copy"><span>复制</span></button></div>
+<pre>/**
+ * dsh-entry-launcher client bundle.
+ *
+ * Hand-written rather than built: no TypeScript/tsdown toolchain ships with a
+ * profile, so this file IS the artifact. It uses `React.createElement`
+ * directly instead of JSX and consumes no primitives beyond `slots`, so it
+ * loads on any host that provides the slot system and nothing else.
+ *
+ * The panel is a list of fixed entries; picking one shows it embedded in the
+ * panel, with a separate "open in browser" action. The list is served by the
+ * host from profile config, so it is the same on every start and does not
+ * depend on any agent turn.
+ */
+window.__ModuleLoader__.load({
+  id: 'dsh-entry-launcher',
+  factory: (require) =&gt; {
+    const react = require('react')
+    const { createElement: h, useState, useEffect, useCallback, useRef } = react
+
+    const NS = 'dsh-entry-launcher'
+    const API = '/dsh-entry-launcher/api'
+
+    const inject = ['slots']
+
+    const STRINGS = {
+      zh: {
+        title: '控制台',
+        refresh: '刷新',
+        open: '打开',
+        openInBrowser: '浏览器打开',
+        back: '返回',
+        empty: '还没有入口',
+        emptyHint: '在 profile 的 cordis.patch.yml 里给 dsh-entry-launcher 加 config.entries，或把文件放进 workspace 的 $dir 目录。',
+        loading: '载入中…',
+        failed: '载入失败',
+        missing: '目录不存在',
+        file: '文件',
+        page: '网页',
+        frame: '服务',
+        up: '在线',
+        down: '未启动',
+        checking: '检测中',
+        opened: '已请求系统打开',
+        blocked: '不支持：可执行文件不会打开',
+        forbidden: '被拒绝：路径不在允许范围内',
+        gone: '文件不存在',
+        frameHint: '这个服务没有响应。它可能没在运行，或者端口变了。',
+      },
+      en: {
+        title: 'Console',
+        refresh: 'Refresh',
+        open: 'Open',
+        openInBrowser: 'Open in browser',
+        back: 'Back',
+        empty: 'No entries yet',
+        emptyHint: 'Add config.entries for dsh-entry-launcher in the profile cordis.patch.yml, or drop files into the workspace $dir directory.',
+        loading: 'Loading…',
+        failed: 'Load failed',
+        missing: 'Directory missing',
+        file: 'File',
+        page: 'Page',
+        frame: 'Service',
+        up: 'online',
+        down: 'not running',
+        checking: 'checking',
+        opened: 'Asked the system to open',
+        blocked: 'Blocked: executables are never opened',
+        forbidden: 'Forbidden: path outside every allowed root',
+        gone: 'File no longer exists',
+        frameHint: 'This service did not answer. It may not be running, or the port changed.',
+      },
+    }
+
+    function pickLang() {
+      // The locale service is optional; the panel falls back to English rather
+      // than taking itself down when it is absent.
+      try {
+        return (navigator.language || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en'
+      } catch {
+        return 'en'
+      }
+    }
+
+    function useLocale() {
+      const [lang] = useState(pickLang)
+      return useCallback((key) =&gt; {
+        const dict = STRINGS[lang] ?? STRINGS.en
+        return dict[key] ?? STRINGS.en[key] ?? key
+      }, [lang])
+    }
+
+    function size(bytes) {
+      if (typeof bytes !== 'number') return ''
+      if (bytes &lt; 1024) return `${bytes} B`
+      if (bytes &lt; 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+      return `${(bytes / 1024 / 1024).toFixed(1)} MB`
+    }
+
+    function frameSrc(entry) {
+      if (entry.kind === 'frame') return entry.url
+      if (entry.kind === 'html') return `${API}/html?path=${encodeURIComponent(entry.path)}`
+      return null
+    }
+
+    function ListRow({ t, entry, status, onOpen }) {
+      const badge = entry.kind === 'frame' ? t('frame') : entry.kind === 'html' ? t('page') : t('file')
+      const dot = entry.kind === 'frame'
+        ? h('span', {
+            className: `${NS}-dot ${status === 'up' ? 'is-up' : status === 'down' ? 'is-down' : ''}`,
+          })
+        : null
+      const subtitle = entry.kind === 'frame'
+        ? `${entry.url}${status === 'down' ? ` · ${t('down')}` : status === 'up' ? ` · ${t('up')}` : ''}`
+        : `${entry.path}${entry.exists === false ? ` · ${t('gone')}` : entry.bytes ? ` · ${size(entry.bytes)}` : ''}`
+
+      return h('button', { className: `${NS}-row`, onClick: () =&gt; onOpen(entry), title: subtitle },
+        h('span', { className: `${NS}-badge` }, badge),
+        dot,
+        h('span', { className: `${NS}-rowtext` },
+          h('span', { className: `${NS}-rowtitle` }, entry.title),
+          h('span', { className: `${NS}-rowsub` }, subtitle),
+        ),
+        h('span', { className: `${NS}-chev` }, '›'),
+      )
+    }
+
+    function Detail({ t, entry, onBack, onBrowser }) {
+      const src = frameSrc(entry)
+      const [note, setNote] = useState('')
+      return h('div', { className: `${NS}-detail` },
+        h('div', { className: `${NS}-detailbar` },
+          h('button', { className: `${NS}-btn`, onClick: onBack }, `‹ ${t('back')}`),
+          h('span', { className: `${NS}-detailtitle`, title: entry.title }, entry.title),
+          h('button', { className: `${NS}-btn`, onClick: () =&gt; onBrowser(entry, setNote) }, t('openInBrowser')),
+        ),
+        note !== '' ? h('div', { className: `${NS}-toast` }, note) : null,
+        src !== null
+          ? h('iframe', {
+              className: `${NS}-frame`,
+              src,
+              title: entry.title,
+              sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups allow-downloads',
+            })
+          : h('div', { className: `${NS}-state` }, t('empty')),
+      )
+    }
+
+    function Console({ t }) {
+      const [entries, setEntries] = useState([])
+      const [state, setState] = useState('loading')
+      const [dirName, setDirName] = useState('entries')
+      const [missing, setMissing] = useState(false)
+      const [active, setActive] = useState(null)
+      const [status, setStatus] = useState({})
+      const [toast, setToast] = useState('')
+
+      const load = useCallback(async () =&gt; {
+        setState('loading')
+        try {
+          const response = await fetch(`${API}/entries`, { credentials: 'same-origin' })
+          if (!response.ok) throw new Error(String(response.status))
+          const data = await response.json()
+          const list = Array.isArray(data.entries) ? data.entries : []
+          setEntries(list)
+          setDirName(typeof data.dirName === 'string' ? data.dirName : 'entries')
+          setMissing(data.missing === true)
+          setState('ready')
+
+          // Probe frame entries so a stopped service is visible before clicking
+          // it, instead of showing a blank iframe with no explanation.
+          for (const entry of list) {
+            if (entry.kind !== 'frame') continue
+            setStatus((prev) =&gt; ({ ...prev, [entry.id]: 'checking' }))
+            fetch(`${API}/probe?url=${encodeURIComponent(entry.url)}`, { credentials: 'same-origin' })
+              .then((r) =&gt; (r.ok ? r.json() : { up: false }))
+              .then((probe) =&gt; setStatus((prev) =&gt; ({ ...prev, [entry.id]: probe.up ? 'up' : 'down' })))
+              .catch(() =&gt; setStatus((prev) =&gt; ({ ...prev, [entry.id]: 'down' })))
+          }
+        } catch {
+          setState('failed')
+        }
+      }, [])
+
+      useEffect(() =&gt; {
+        void load()
+      }, [load])
+
+      useEffect(() =&gt; {
+        if (toast === '') return undefined
+        const timer = setTimeout(() =&gt; setToast(''), 2600)
+        return () =&gt; clearTimeout(timer)
+      }, [toast])
+
+      const onBrowser = useCallback(async (entry, setNote) =&gt; {
+        const body = entry.kind === 'frame' ? { url: entry.url } : { path: entry.path }
+        try {
+          const response = await fetch(`${API}/open`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(body),
+          })
+          const data = await response.json().catch(() =&gt; ({}))
+          const message = response.ok &amp;&amp; data.ok
+            ? t('opened')
+            : data.error === 'not-found' ? t('gone')
+            : data.error === 'forbidden' ? t('forbidden')
+            : t('blocked')
+          if (setNote) setNote(message)
+          else setToast(message)
+        } catch {
+          if (setNote) setNote(t('failed'))
+          else setToast(t('failed'))
+        }
+      }, [t])
+
+      const onOpen = useCallback((entry) =&gt; {
+        if (frameSrc(entry) !== null) {
+          setActive(entry)
+          return
+        }
+        void onBrowser(entry, null)
+      }, [onBrowser])
+
+      if (active !== null) {
+        return h(Detail, { t, entry: active, onBack: () =&gt; setActive(null), onBrowser })
+      }
+
+      return h('div', { className: `${NS}-root` },
+        h('div', { className: `${NS}-bar` },
+          h('span', { className: `${NS}-title` }, t('title')),
+          h('button', { className: `${NS}-btn`, onClick: () =&gt; void load() }, t('refresh')),
+        ),
+        toast !== '' ? h('div', { className: `${NS}-toast` }, toast) : null,
+        state === 'loading' ? h('div', { className: `${NS}-state` }, t('loading'))
+          : state === 'failed' ? h('div', { className: `${NS}-state` }, t('failed'))
+          : entries.length === 0
+            ? h('div', { className: `${NS}-state` },
+                h('div', null, t('empty')),
+                h('div', { className: `${NS}-hint` },
+                  (missing ? t('missing') + ' · ' : '') + t('emptyHint').replace('$dir', dirName)),
+              )
+            : h('div', { className: `${NS}-list` },
+                entries.map((entry) =&gt; h(ListRow, {
+                  key: entry.id,
+                  t,
+                  entry,
+                  status: status[entry.id],
+                  onOpen,
+                })),
+              ),
+      )
+    }
+
+    const CSS = `
+.${NS}-root{padding:8px;color:inherit;font:inherit;height:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+.${NS}-bar{display:flex;align-items:center;gap:8px;padding:4px 2px 8px;flex:0 0 auto}
+.${NS}-title{font-weight:600;font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.${NS}-btn{border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit;border-radius:6px;padding:3px 9px;cursor:pointer;font:inherit;font-size:12px;line-height:1.6;white-space:nowrap;flex:0 0 auto}
+.${NS}-btn:hover{background:rgba(127,127,127,.16)}
+.${NS}-toast{margin:0 2px 8px;padding:6px 9px;border-radius:6px;background:rgba(127,127,127,.15);font-size:12px;flex:0 0 auto}
+.${NS}-list{flex:1 1 auto;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
+.${NS}-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid rgba(127,127,127,.28);background:transparent;color:inherit;border-radius:8px;padding:9px 10px;cursor:pointer;font:inherit}
+.${NS}-row:hover{background:rgba(127,127,127,.12)}
+.${NS}-badge{font-size:10px;padding:1px 5px;border-radius:4px;background:rgba(127,127,127,.18);flex:0 0 auto}
+.${NS}-dot{width:7px;height:7px;border-radius:50%;background:rgba(127,127,127,.45);flex:0 0 auto}
+.${NS}-dot.is-up{background:#1a9c5b}
+.${NS}-dot.is-down{background:#c44337}
+.${NS}-rowtext{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.${NS}-rowtitle{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.${NS}-rowsub{font-size:11px;opacity:.62;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+.${NS}-chev{opacity:.4;flex:0 0 auto}
+.${NS}-state{padding:18px 8px;text-align:center;opacity:.72;font-size:13px;flex:1 1 auto}
+.${NS}-hint{font-size:11.5px;opacity:.6;margin-top:6px;line-height:1.6}
+.${NS}-detail{display:flex;flex-direction:column;height:100%;box-sizing:border-box}
+.${NS}-detailbar{display:flex;align-items:center;gap:8px;padding:6px 8px;flex:0 0 auto}
+.${NS}-detailtitle{flex:1;min-width:0;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.${NS}-frame{flex:1 1 auto;width:100%;border:0;background:#fff}
+`
+
+    function apply(ctx) {
+      const Container = () =&gt; {
+        const t = useLocale()
+        useEffect(() =&gt; {
+          const style = document.createElement('style')
+          style.textContent = CSS
+          document.head.appendChild(style)
+          return () =&gt; style.remove()
+        }, [])
+        return h(Console, { t })
+      }
+
+      const TAB_ID = `${NS}/console`
+
+      // Stage 1 — the tab TYPE. A body registered without a type has no way in.
+      if (typeof ctx.effect === 'function' &amp;&amp; ctx.sidebarRightTabs) {
+        try {
+          ctx.effect(() =&gt; {
+            const off = ctx.sidebarRightTabs.register({
+              id: TAB_ID,
+              kind: `${NS}/console`,
+              priority: 'extension',
+              title: () =&gt; (STRINGS[pickLang()] ?? STRINGS.en).title,
+              keepMounted: true,
+            })
+            return typeof off === 'function' ? off : () =&gt; {}
+          }, `${NS}: console tab type`)
+
+          // Stage 2 — the BODY, keyed by the type's id.
+          ctx.slots.inject('sidebar.right.pane.tab', () =&gt; ctx.slots.register({
+            name: 'sidebar.right.pane.tab',
+            key: TAB_ID,
+            locale: NS,
+          }, Container))
+
+          // Stage 3 — make the entry actually PRESENT. A tab nobody opened is
+          // not an entry. Opening it once per page session keeps it in front of
+          // the user on every start without fighting them if they close it.
+          if (typeof ctx.sidebarRight?.openTab === 'function') {
+            try {
+              if (window.sessionStorage.getItem(`${NS}:opened`) !== '1') {
+                window.sessionStorage.setItem(`${NS}:opened`, '1')
+                let attempts = 0
+                const tryOpen = () =&gt; {
+                  attempts += 1
+                  try {
+                    ctx.sidebarRight.openTab(`${NS}/console`)
+                    return true
+                  } catch {
+                    return attempts &gt;= 12
+                  }
+                }
+                if (!tryOpen()) {
+                  const timer = setInterval(() =&gt; {
+                    if (tryOpen()) clearInterval(timer)
+                  }, 900)
+                }
+              }
+            } catch {
+              // Storage or the controller may be unavailable; the tab is still
+              // reachable through the pane's own add control.
+            }
+          }
+        } catch {
+          // A host that cannot host the tab loses the panel, not the routes.
+        }
+      }
+    }
+
+    const exported = {}
+    exported.apply = apply
+    exported.inject = inject
+    exported.name = NS
+    return exported
+  },
+})
+</pre></div>
+
+<div class="code-card"><div class="code-bar"><span class="tl"><i></i><i></i><i></i></span>
+<span class="code-title">dsh-entry-launcher/README.md</span><button class="copy"><span>复制</span></button></div>
+<pre># dsh-entry-launcher · 控制台入口
+
+一个**固定入口**：DSH 一启动，右侧面板就有「控制台」Tab，点进去点条目就能用。
+它不依赖任何对话，也不依赖模型在不在跑——入口在配置里，面板在插件里。
+
+## 入口从哪来
+
+**主要来源：profile 配置里的固定清单。**
+
+`~/.dsh/profiles/&lt;profile&gt;/cordis.patch.yml`：
+
+```yaml
+- insert:
+    - id: dsh-entry-launcher
+      name: 'dsh-entry-launcher'
+- id: dsh-entry-launcher
+  config:
+    entriesDir: entries
+    entries:
+      - id: site-console
+        title: 官网控制台
+        type: html
+        path: 控制台入口/官网控制台.html
+      - id: gpt-researcher
+        title: GPT研究员
+        type: frame
+        url: http://127.0.0.1:8010/
+```
+
+改完这份清单，重启 DSH 即生效。**加入口就是加一条，不需要改代码。**
+
+**次要来源：`entries/` 目录扫描。** 往 workspace 的 `entries/` 里丢文件，
+也会自动出现在清单里。这条只是方便，固定清单才是主线。
+
+## 三种入口
+
+| type | 是什么 | 点开之后 |
+|---|---|---|
+| `frame` | 一个 http(s) 服务，如 `127.0.0.1:8010` | 面板内 iframe 承载；旁边有「浏览器打开」 |
+| `html` | 本地 `.html` 文件 | 由宿主同源 serve 后在面板内渲染（绕开 file:// 限制） |
+| `file` | 其它任何非可执行文件 | 交给系统默认程序打开 |
+
+`frame` 条目会先用宿主做一次可达性探测，离线时标红点并显示「未启动」，
+不会给你一个白屏 iframe。
+
+## 关键约束（不是本插件能改的）
+
+**`X-Frame-Options: SAMEORIGIN` 的页面无法嵌入。** 浏览器行为，绕不过去。
+配置前先确认目标允许被嵌套，否则条目点开是空白。
+
+实测：`127.0.0.1:8010`（GPT研究员开关台）无此头，可嵌。
+
+## 为什么「打开」要经过宿主
+
+浏览器不允许页面代你打开本地文件。所以打开动作由宿主路由执行。
+
+Electron 的 `shell.openPath` 在宿主内部存在但未暴露给插件，这里用
+`cmd /c start "" &lt;target&gt;` 达成同样效果：`detached` spawn + unref，
+target 作为单个 argv 传入，不经过 shell 展开。
+
+## 安全边界（代码里，不是文档里）
+
+- 路径必须落在 workspace 根内；`C:\Windows\win.ini` 之类返回 403
+- 可执行后缀（`.exe .bat .ps1 .py .hta` 等）既不列出也拒绝打开
+- 可达性探测**只允许 loopback**，防止变成 SSRF 跳板
+- HTML 路由只服务 `.html/.htm/.mhtml`
+- 预览限额 8 MiB，HTML 限额 16 MiB
+
+## 安装后必须重启
+
+DSH 启动是全有全无的：运行中的进程不会加载新插件。装完要完全退出再打开。
+
+## 已知限制
+
+- 只扫描 `entries/` 的直接子项，不递归
+- `frame` 条目的嵌套页若自己再嵌一层（如 8010 → 8000），能否显示取决于最内层是否允许被嵌
+- 面板在右侧栏较窄，需要时用侧栏的展开/全屏
+</pre></div>
+
+</section>
+<footer><span>作者 <b>@zixing-ming</b> · 自写插件</span><span>源码快照 · 2026-11-28</span></footer>
+
+<script>
+  const toast = document.getElementById('toast');
+  let timer;
+  document.querySelectorAll('.copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.closest('.code-card').querySelector('pre').textContent;
+      const label = btn.querySelector('span');
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) { const ta=document.createElement('textarea'); ta.value=text;
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+      label.textContent = '已复制 ✓'; toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => { toast.classList.remove('show'); label.textContent = btn.dataset.label || '复制 Prompt'; }, 2200);
+    });
+  });
+</script>
+<div class="toast" id="toast">已复制 ✓</div>
+
+</div>
+</body></html>
