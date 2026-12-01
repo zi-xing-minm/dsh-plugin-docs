@@ -146,7 +146,7 @@ footer b{color:var(--ink2);font-weight:650}
 <a href="plugin-entry-launcher.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>入口启动器</span></a>
 <div class="grp">Third party</div>
 <a href="third-party-download.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2v12M2 8h12"/></svg><span>第三方插件下载</span></a>
-</nav><div class="side-ft"><span class="ver">DOCS · 2026-12 · 发布整理版</span></div></aside>
+</nav><div class="side-ft"><span class="ver">DOCS · 2026-12 · 发布整理版</span><a href="https://github.com/zi-xing-minm/dsh-plugin-docs" style="font:600 9.5px/1.6 var(--mono);color:var(--ink2);letter-spacing:.3px">REPO · GITHUB ↗</a></div></aside>
 <div class="topbar">DSH DOCS <span class="sep">/</span> <b>OWNED · 目标恢复</b><span class="right">LOCAL DOCS · OFFLINE</span></div>
 <div class="wrap">
 
@@ -164,6 +164,8 @@ footer b{color:var(--ink2);font-weight:650}
 </header>
 <section>
   <div class="sec-h"><span class="n">01</span><h2>恢复决策表</h2><span class="hint">FAIL 项决定动作</span></div>
+  <p class="lead"><b>原生 DSH 也有目标追踪与故障恢复</b>，这个插件做的是「恢复路径」：当压缩、换模型、400 这类故障再次出现，先跑自检，用 FAIL 项判断是哪一块补丁被冲掉，再只重打那一块，不乱拆、不乱卸。<b>它不重新设计框架，也不保证对所有人都适用——症状对不上就别装。</b></p>
+  
   <table>
     <tr><th>自检 FAIL 项</th><th>判定</th><th>恢复动作</th></tr>
     <tr><td>context.contextWindow / 容量预算</td><td>插件升级把容量声明冲掉了</td><td>重补 resolveModel + service 合并 + 配置文件</td></tr>
