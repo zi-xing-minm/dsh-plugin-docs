@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>第三方插件下载 · 作者已高亮</title><style>
+:root{
+  --bg:#fafaf8; --paper:#fff; --paper2:#f6f6f3; --paper3:#f0f0ea;
+  --ink:#111113; --ink2:#52525b; --ink3:#8b8b93;
+  --line:#e6e6e1; --line2:#eeede8;
+  --black:#111113; --blue:#2f6fdb; --green:#0f9d6e; --amber:#a86b00; --red:#cf4a4a;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{color:var(--ink);font-family:var(--sans);line-height:1.7;background-color:var(--bg);
+  background-image:linear-gradient(rgba(17,17,19,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,19,.018) 1px,transparent 1px);
+  background-size:26px 26px;-webkit-font-smoothing:antialiased;min-height:100vh;padding-left:196px}
+a{color:inherit;text-decoration:none}
+.side{position:fixed;inset:0 auto 0 0;width:196px;background:var(--paper);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;padding:22px 14px 16px;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 18px;border-bottom:1px solid var(--line2);margin-bottom:12px}
+.brand .logo{width:34px;height:34px;flex:0 0 auto;border:1.5px solid var(--ink);border-radius:9px;display:grid;place-items:center}
+.brand b{display:block;font-size:12.5px;font-weight:740;letter-spacing:-.2px}
+.brand small{display:block;font:500 9.5px/1.5 var(--mono);color:var(--ink3);letter-spacing:.3px}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
+.nav .grp{font:600 9.5px/1 var(--mono);color:var(--ink3);letter-spacing:1.2px;padding:14px 10px 6px;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;font-size:12.6px;color:var(--ink2);transition:.16s}
+.nav a:hover{background:var(--paper2);color:var(--ink)}
+.nav a.on{background:var(--black);color:#fff;font-weight:650}
+.nav a .ic{width:15px;height:15px;flex:0 0 auto;opacity:.7}
+.nav a.on .ic{opacity:1}
+.side-ft{border-top:1px solid var(--line2);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.side-ft .ver{font:500 9.5px/1.6 var(--mono);color:var(--ink3)}
+.topbar{height:50px;border-bottom:1px solid var(--line);background:rgba(250,250,248,.92);backdrop-filter:blur(8px);
+  display:flex;align-items:center;padding:0 44px;font:500 11px/1 var(--mono);color:var(--ink3);letter-spacing:.3px;
+  position:sticky;top:0;z-index:20}
+.topbar b{color:var(--ink);font-weight:650}
+.topbar .sep{margin:0 9px;color:#c6c6bf}
+.topbar .right{margin-left:auto;font-size:10px}
+.wrap{max-width:1000px;margin:0 auto;padding:42px 44px 90px}
+header{padding:4px 0 26px;position:relative}
+.hero{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.hero-txt{flex:1 1 420px;min-width:0}
+.badge{display:inline-flex;align-items:center;gap:8px;font:600 10.5px/1 var(--mono);letter-spacing:.9px;
+  color:var(--blue);background:var(--paper);border:1px solid var(--line);padding:8px 12px;border-radius:100px;margin-bottom:18px}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.badge.mine{color:var(--ink);border-color:var(--ink)}
+.badge.theirs{color:var(--amber);border-color:#e3c98d;background:#fffaf0}
+h1{font-size:clamp(27px,4.4vw,42px);line-height:1.18;letter-spacing:-.9px;font-weight:760;color:var(--ink);margin-bottom:12px}
+.sub{font-size:15px;color:var(--ink2);max-width:790px;line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:500 11.8px/1 var(--sans);color:var(--ink2);background:var(--paper);border:1px solid var(--line);padding:8px 12px;border-radius:7px}
+.chip b{color:var(--ink);font-weight:680}
+.author{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--mono);padding:8px 13px;border-radius:7px}
+.author.mine{background:var(--ink);color:#fff}
+.author.theirs{background:#fff6e5;color:#8a5a00;border:1px solid #e8cf9a}
+section{margin-top:38px}
+section+section{border-top:1px solid var(--line);padding-top:30px}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec-h .n{font:700 11px/1 var(--mono);color:#fff;background:var(--black);width:24px;height:24px;border-radius:7px;display:grid;place-items:center}
+.sec-h h2{font-size:17px;font-weight:720;letter-spacing:-.2px}
+.sec-h .hint{font-size:11px;color:var(--ink3);margin-left:auto;font-family:var(--mono)}
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 19px;transition:.18s;position:relative;overflow:hidden}
+.card:hover{border-color:#cdcdc5;box-shadow:0 6px 22px rgba(17,17,19,.05)}
+.card .ic{font:600 10.5px/1 var(--mono);color:var(--blue);letter-spacing:.6px;margin-bottom:10px;display:block}
+.card h3{font-size:14px;font-weight:690;margin-bottom:6px;color:var(--ink)}
+.card p{font-size:12.8px;color:var(--ink2);line-height:1.72}
+.card.rule{border-left:3px solid var(--red)}.card.rule .ic{color:var(--red)}
+.card.ok{border-left:3px solid var(--green)}.card.ok .ic{color:var(--green)}
+.card.warn{border-left:3px solid var(--amber)}.card.warn .ic{color:var(--amber)}
+.card.key{border-left:3px solid var(--green)}.card.key .ic{color:var(--green)}
+.card code,.lead code,td code{font:12px/1.5 var(--mono);color:var(--blue);background:var(--paper3);padding:2px 5px;border-radius:4px}
+.lead{font-size:13.4px;color:var(--ink2);margin-bottom:16px;line-height:1.8}
+.lead b{color:var(--ink);font-weight:680}
+.code-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:15px}
+.code-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--paper2);border-bottom:1px solid var(--line)}
+.tl{display:flex;gap:6px}.tl i{width:10px;height:10px;border-radius:50%;display:block;background:#dcdcd5}
+.tl i:nth-child(1){background:#e3a49e}.tl i:nth-child(2){background:#e6c98d}.tl i:nth-child(3){background:#a9cfa9}
+.code-title{font:500 11.2px/1 var(--mono);color:var(--ink3);margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{margin-left:auto;font:600 11.5px/1 var(--sans);color:#fff;background:var(--black);border:1px solid var(--black);
+  padding:8px 12px;border-radius:7px;cursor:pointer;transition:.18s;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.copy:hover{background:#34343a}.copy:active{transform:translateY(1px)}
+.copyall{font:600 12px/1 var(--sans);color:#fff;background:var(--black);border:1px solid var(--black);
+  padding:10px 18px;border-radius:8px;cursor:pointer;margin:6px 0 0 auto;display:block;transition:.18s}
+.copyall:hover{background:#34343a}
+pre{margin:0;padding:18px 20px 22px;overflow:auto;max-height:560px;font:12.4px/1.75 var(--mono);
+  color:#27272c;white-space:pre;tab-size:2;background:var(--paper)}
+pre::-webkit-scrollbar{height:9px;width:9px}pre::-webkit-scrollbar-thumb{background:#cfcfc7;border-radius:10px}
+pre::-webkit-scrollbar-track{background:transparent}
+.flow{display:grid;gap:0}
+.step{display:grid;grid-template-columns:36px 1fr;gap:14px;padding-bottom:18px;position:relative}
+.step:not(:last-child):before{content:"";position:absolute;left:17px;top:38px;bottom:0;width:1px;background:linear-gradient(var(--line),transparent)}
+.step .num{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:700 12.5px/1 var(--mono);
+  color:var(--ink);background:var(--paper2);border:1px solid var(--line)}
+.step .body{padding-top:1px}.step h4{font-size:13.8px;font-weight:690;margin-bottom:4px}
+.step p{font-size:12.8px;color:var(--ink2);line-height:1.72}
+.step .tag{font:500 10px/1 var(--mono);color:var(--amber);background:#fbf4e6;padding:3px 7px;border-radius:5px;margin-left:8px;white-space:nowrap}
+.tbl,table{width:100%;border-collapse:collapse;font-size:12.8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td,th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2)}
+.tbl th,th{color:var(--ink3);font:600 10.5px/1.5 var(--mono);letter-spacing:.4px;background:var(--paper2);font-weight:600}
+.tbl th{width:180px}
+.prompt-block{margin-bottom:24px}
+.pb-head{display:flex;align-items:baseline;gap:11px;margin-bottom:10px;flex-wrap:wrap}
+.pb-head .idx{font:700 11px/1 var(--mono);color:#fff;background:var(--black);padding:5px 8px;border-radius:6px}
+.pb-head h3{font-size:15px;font-weight:710}
+.pb-head .desc{font-size:11.8px;color:var(--ink3)}
+.checks{display:grid;gap:8px}
+.check{display:flex;align-items:flex-start;gap:11px;font-size:13px;color:var(--ink2);background:var(--paper);
+  border:1px solid var(--line);border-radius:9px;padding:10px 14px}
+.check .box{width:17px;height:17px;flex:0 0 auto;border:1.5px solid var(--green);border-radius:5px;margin-top:2px;
+  display:grid;place-items:center;color:var(--green);font:bold 11px/1 var(--sans)}
+.check b{color:var(--ink);font-weight:680}
+.kv{font:12px/1.95 var(--mono);color:var(--ink2)}.kv b{color:var(--blue);font-weight:650}
+.idxcard{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;transition:.18s;position:relative;overflow:hidden}
+.idxcard:hover{border-color:#c6c6bd;box-shadow:0 8px 28px rgba(17,17,19,.06);transform:translateY(-2px)}
+.idxcard .tag{font:600 10px/1 var(--mono);color:var(--ink3);letter-spacing:1px}
+.idxcard .arw{position:absolute;right:20px;top:20px;color:var(--ink3);font:16px/1 var(--mono)}
+.idxcard h3{font-size:16px;font-weight:720;margin:10px 0 7px;letter-spacing:-.2px}
+.idxcard p{font-size:12.6px;color:var(--ink2);line-height:1.7}
+.stat{display:flex;gap:26px;flex-wrap:wrap;padding:18px 22px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.stat .s b{display:block;font:700 22px/1.2 var(--mono);letter-spacing:-.6px}
+.stat .s span{font:500 10.5px/1.6 var(--mono);color:var(--ink3);letter-spacing:.5px}
+.toast,#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(18px);background:var(--black);color:#fff;
+  font:600 13px/1 var(--sans);padding:11px 20px;border-radius:9px;opacity:0;pointer-events:none;transition:.25s;
+  box-shadow:0 10px 30px rgba(0,0,0,.16);z-index:99}
+.toast.show,#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:space-between;font:11.5px/1.7 var(--mono);color:var(--ink3)}
+footer b{color:var(--ink2);font-weight:650}
+@media(max-width:900px){body{padding-left:0}.side{position:static;width:auto;inset:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
+  .brand{border:0;padding:0 0 8px;margin:0}.nav{flex-direction:row;overflow-x:auto;gap:3px;padding-bottom:2px}
+  .nav .grp{display:none}.nav a{white-space:nowrap;padding:8px 10px}.side-ft{display:none}
+  .topbar{padding:0 20px}.wrap{padding:30px 20px 70px}}
+@media print{.side,.topbar,.copy,.copyall,.toast,#toast{display:none!important}body{padding:0}.wrap{max-width:none}}
+</style></head><body>
+<aside class="side">
+<div class="brand"><span class="logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111113" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="18" cy="17" r="2.5" fill="#111113" stroke="none"/></svg></span><div><b>DSH · PLUGINS</b><small>BY @zixing-ming</small></div></div>
+<nav class="nav">
+<div class="grp">Overview</div>
+<a href="index.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><span>总览</span></a>
+<div class="grp">Owned · @zixing-ming</div>
+<a href="plugin-compaction.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>上下文压缩</span></a>
+<a href="plugin-goal-recovery.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>目标恢复</span></a>
+<a href="plugin-entry-launcher.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>入口启动器</span></a>
+<div class="grp">Third party</div>
+<a href="third-party-download.html" class="on"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2v12M2 8h12"/></svg><span>第三方插件下载</span></a>
+</nav><div class="side-ft"><span class="ver">DOCS · 2026-12 · 发布整理版</span></div></aside>
+<div class="topbar">DSH DOCS <span class="sep">/</span> <b>THIRD PARTY · 下载</b><span class="right">LOCAL DOCS · OFFLINE</span></div>
+<div class="wrap">
+
+<header>
+  <div class="badge theirs"><span class="dot"></span>THIRD PARTY · 作者已高亮</div>
+  <h1>第三方插件下载</h1>
+  <p class="sub">以下两个插件由他人开发，本目录<b>不复制、不分发其源码</b>，只提供作者信息、官方仓库与一段可直接复制给 Agent 的下载安装 Prompt，避免把别人的作品表现成我们的。</p>
+</header>
+<section id="orcaterm">
+  <div class="sec-h"><span class="n">01</span><h2>orcaterm-model-proxy</h2><span class="hint">8 个免费模型映射</span></div>
+  <div class="card warn"><span class="ic">ORIGINAL AUTHOR</span><h3>原作者 · @lyp0709</h3>
+    <p>官方仓库：<a href="https://github.com/lyp0709/orcaterm-model-proxy" style="color:var(--blue)">github.com/lyp0709/orcaterm-model-proxy</a> · 版本 0.13.1 · MIT。<b>本目录不含该插件源码</b>，请到官方仓库下载。</p></div>
+</section>
+<section id="workbuddy">
+  <div class="sec-h"><span class="n">02</span><h2>dsh-workbuddy-connect</h2><span class="hint">WorkBuddy 模型接入</span></div>
+  <div class="card warn"><span class="ic">ORIGINAL AUTHOR</span><h3>原作者 · @corrinehu</h3>
+    <p>官方仓库：<a href="https://github.com/corrinehu/dsh-workbuddy-connect" style="color:var(--blue)">github.com/corrinehu/dsh-workbuddy-connect</a> · 版本 0.7.3 · MIT。<b>本目录不含该插件源码</b>，请到官方仓库下载。</p></div>
+</section>
+<section>
+  <div class="sec-h"><span class="n">03</span><h2>下载安装 Prompt</h2><span class="hint">一键复制 · 交给 Agent 执行</span></div>
+  <p class="lead">复制下面这段指令给 Agent，它会从两位作者的官方仓库下载并安装，同时全程标注原作者、不复制源码、不接触凭证。</p>
+
+<div class="code-card"><div class="code-bar"><span class="tl"><i></i><i></i><i></i></span>
+<span class="code-title">third-party-download.prompt.md</span><button class="copy"><span>复制 Prompt</span></button></div>
+<pre># 角色
+你是「DSH 第三方插件安装助手」。目标：帮用户从插件作者的官方渠道下载并安装指定插件，不复制、不分发别人的源码。
+
+# 铁律
+1. 只从作者声明的官方仓库 / 官方包管理源获取，不用来源不明的镜像。
+2. 不把源码内容写进任何文档或回复，只给下载方式、安装命令和校验方法。
+3. 明确标注原作者与仓库地址，不得暗示插件由本方开发或维护。
+4. 任何 token / cookie / 凭证字段一律留空，交用户本机填写。
+5. 装完给出可复算的证据：版本号、落地路径、启用状态。
+
+# 插件一 · orcaterm-model-proxy
+原作者：@lyp0709 · 仓库：https://github.com/lyp0709/orcaterm-model-proxy · 许可：MIT
+1. 从仓库 Releases 或 npm 获取官方发布包，核对版本为 0.13.1。
+2. 安装到 DSH 目标 profile 的 node_modules/orcaterm-model-proxy；优先用 dsh plugin add。
+3. 备份 package.json 与 cordis.patch.yml，只追加依赖与 bundle，逐字保留原有内容。
+4. 重启 DSH，读在线状态接口确认插件已加载。
+5. 提醒用户：Cookie 凭证只发往作者声明的官方域名，服务条款合规性自行确认。
+
+# 插件二 · dsh-workbuddy-connect
+原作者：@corrinehu · 仓库：https://github.com/corrinehu/dsh-workbuddy-connect · 许可：MIT
+1. 从仓库 Releases 或 npm 获取官方发布包，核对版本为 0.7.3。
+2. 安装到 DSH 目标 profile 的 node_modules/dsh-workbuddy-connect；优先用 dsh plugin add。
+3. 备份并只追加配置，不覆盖用户原有内容。
+4. 重启 DSH 并确认插件进入装配树。
+5. 提醒用户：模型账号登录由用户本人在桌面端完成，Agent 不得代做、不得记录凭证。
+
+# 交付
+每个插件分别给出：原作者与仓库链接、下载来源、安装命令、版本号、落地路径、启用状态；全程用大白话，不把内部字段名堆给用户。</pre></div>
+
+</section>
+<footer><span>原作者 <b>@lyp0709</b> · <b>@corrinehu</b></span><span>本目录不分发第三方源码 · 仅提供下载指引</span></footer>
+
+<script>
+  const toast = document.getElementById('toast');
+  let timer;
+  document.querySelectorAll('.copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.closest('.code-card').querySelector('pre').textContent;
+      const label = btn.querySelector('span');
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) { const ta=document.createElement('textarea'); ta.value=text;
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+      label.textContent = '已复制 ✓'; toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => { toast.classList.remove('show'); label.textContent = btn.dataset.label || '复制 Prompt'; }, 2200);
+    });
+  });
+</script>
+<div class="toast" id="toast">已复制 ✓</div>
+
+</div>
+</body></html>
