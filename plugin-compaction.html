@@ -146,7 +146,7 @@ footer b{color:var(--ink2);font-weight:650}
 <a href="plugin-entry-launcher.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><path d="M5.5 8l2 2 3.5-4"/></svg><span>入口启动器</span></a>
 <div class="grp">Third party</div>
 <a href="third-party-download.html"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2v12M2 8h12"/></svg><span>第三方插件下载</span></a>
-</nav><div class="side-ft"><span class="ver">DOCS · 2026-12 · 发布整理版</span></div></aside>
+</nav><div class="side-ft"><span class="ver">DOCS · 2026-12 · 发布整理版</span><a href="https://github.com/zi-xing-minm/dsh-plugin-docs" style="font:600 9.5px/1.6 var(--mono);color:var(--ink2);letter-spacing:.3px">REPO · GITHUB ↗</a></div></aside>
 <div class="topbar">DSH DOCS <span class="sep">/</span> <b>OWNED · 上下文压缩</b><span class="right">LOCAL DOCS · OFFLINE</span></div>
 <div class="wrap">
 
@@ -164,6 +164,8 @@ footer b{color:var(--ink2);font-weight:650}
 </header>
 <section>
   <div class="sec-h"><span class="n">01</span><h2>问题与根因</h2><span class="hint">先看现象，再看根因</span></div>
+  <p class="lead"><b>原生 DSH 本来就有上下文压缩</b>，这个插件不是替代它。问题出在接第三方免费模型时：外挂适配器没声明上下文容量，切换模型算不出窗口大小；降级到不支持图片的模型时图片还留在请求里；摘要请求又大又重被上游拒。于是 <code>/compact</code> 压不出摘要、换模型直接回滚。<b>下面这些修法是在具体故障点上验证过的，不是另有设计。</b></p>
+  
   <div class="grid g3">
     <div class="card rule"><span class="ic">SYMPTOM 01</span><h3>换模型就报错回滚</h3><p>切换模型时算不出上下文容量，报 <code>MODEL_SWITCH_COMPACTION_FAILED</code> 并把模型退回。</p></div>
     <div class="card rule"><span class="ic">SYMPTOM 02</span><h3>手动压缩压不出来</h3><p><code>/compact</code> 报「压不出有用的摘要」——摘要请求太大又带工具说明和图片，被上游拒了。</p></div>
